@@ -146,6 +146,27 @@ dir.create("data/iosad2020/", showWarnings = FALSE)
 write_csv(gael_morph, "data/iosad2020/gael_morph.csv")
 ```
 
+## Keshev 2025
+
+```{r}
+#| label: saluki
+
+saluki_en <- read_csv("data/keshev2025/saluki-2afc-en.csv") |> 
+  mutate(
+    Language = "English"
+  )
+saluki_heb <- read_csv("data/keshev2025/saluki-2afc-heb.csv") |> 
+  mutate(
+    Subject = as.character(Subject),
+    Language = "Hebrew"
+  )
+
+saluki <- bind_rows(saluki_en, saluki_heb) |> 
+  select(-Subject)
+
+write_csv(saluki, "data/keshev2025/saluki.csv")
+```
+
 ## Krajewska 2022
 
 ```{r}
