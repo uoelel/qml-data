@@ -1,0 +1,4 @@
+format:
+  html:
+    template-partials:
+      - ../assets/partials/title-metadata.html
